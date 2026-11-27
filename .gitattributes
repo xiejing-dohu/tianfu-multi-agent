@@ -5,6 +5,9 @@ Dockerfile* text eol=lf
 *.yml text eol=lf
 *.yaml text eol=lf
 *.patch text eol=lf
+# The plugin ZIP embeds these two source files byte-for-byte.
+cad-plugin/multica.plugin.json text eol=lf
+cad-plugin/skills/**/SKILL.md text eol=lf
 cad-runner/bin/* text eol=lf
 cad-runner/runner-entrypoint text eol=lf
 *.png binary
