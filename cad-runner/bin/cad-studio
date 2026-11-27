@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /opt/cad-studio/venv/bin/python /opt/cad-studio/upstream/scripts/cad_studio.py "$@"

@@ -1,0 +1,41 @@
+services:
+  backend:
+    environment:
+      FF_PLUGINS_V1: "true"
+    image: ghcr.io/multica-ai/multica-backend@sha256:5e13e9ef8a2ee07e6768ae97a0a285bc5af735c520fe5b1a703fe6ced4b658e9
+  frontend:
+    image: tianfu-web:0.8.0-cad2
+    pull_policy: never
+    build:
+      context: ./web-tianfu
+      dockerfile: Dockerfile.web
+      args:
+        NEXT_PUBLIC_APP_VERSION: "0.8.0"
+  runner:
+    image: tianfu-cad-runner:2.2.0-r2
+    pull_policy: never
+    build:
+      context: ./cad-runner
+      dockerfile: Dockerfile
+    init: true
+    working_dir: /home/node
+    command: ["daemon"]
+    environment:
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:?Local API key required}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:?Local API URL required}
+      MULTICA_CODEX_MODEL: gpt-6.2-astra
+      MULTICA_DSH_MODEL: local/gpt-6.2-astra
+    volumes:
+      - runner_multica:/home/node/.multica
+      - runner_codex:/home/node/.codex
+      - runner_dsh:/home/node/.dsh
+      - runner_workspaces:/workspaces
+    depends_on:
+      - backend
+    restart: unless-stopped
+volumes:
+  runner_multica:
+  runner_codex:
+  runner_dsh:
+  runner_workspaces:

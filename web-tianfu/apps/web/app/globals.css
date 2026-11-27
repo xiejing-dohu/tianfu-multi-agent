@@ -1,0 +1,107 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "../../../packages/ui/styles/tokens.css";
+@import "../../../packages/ui/styles/base.css";
+@import "./custom.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@source "../../../packages/ui/**/*.{ts,tsx}";
+@source "../../../packages/core/**/*.{ts,tsx}";
+@source "../../../packages/views/**/*.{ts,tsx}";
+
+/* Font stack. `--font-inter` is the next/font Inter family (+ its synthetic
+   size-adjusted fallback), set on <html> by inter.variable in app/layout.tsx.
+   We compose `--font-sans` here in static CSS — rather than baking the CJK tail
+   into next/font's `fallback` — so it can be overridden per `<html lang>` and
+   stays CSP-safe (no inline <style>). Tailwind's `font-sans` utility resolves
+   `var(--font-sans)` (see packages/ui/styles/tokens.css `@theme inline`).
+
+   Default (en / zh / ko): Latin chars render with Inter; CJK chars fall through
+   to the platform Chinese fonts, then Korean. Chinese MUST stay before Korean so
+   zh users never get Korean Hanja glyph shapes (Hangul is a separate Unicode
+   block, so ko users still get Korean fonts for Hangul). Kept in sync with
+   apps/desktop/src/renderer/src/globals.css. */
+:root {
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo",
+    "Malgun Gothic", "Noto Sans CJK KR", sans-serif;
+}
+
+/* Japanese: Kanji are Han ideographs sharing the same Unicode block as Chinese,
+   and CSS font-fallback order is NOT affected by `<html lang>` — so the
+   Chinese-first default above would hand Japanese users Chinese glyph shapes
+   for shared ideographs. Promote a Japanese-first CJK chain only for Japanese.
+   `[lang|="ja"]` is the BCP-47 language-range selector: it matches exactly `ja`
+   or `ja-<region>` (layout.tsx emits `ja-JP`), never unrelated 3-letter subtags
+   such as `jam`. Inter still leads for Latin; zh/ko remain as a deep fallback. */
+html[lang|="ja"] {
+  --font-sans: var(--font-inter), "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+    "Yu Gothic", "YuGothic", "Meiryo", "Noto Sans CJK JP", "Noto Sans JP",
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "Malgun Gothic",
+    "Noto Sans CJK KR", sans-serif;
+}
+
+/* Traditional Chinese: the default stack is Simplified-first, which hands zh-TW
+   users Simplified glyph shapes for every ideograph the two share a code point
+   for. Promote the Traditional families for that locale only (layout.tsx emits
+   `zh-TW` for zh-Hant). Kept in sync with the desktop stack. */
+html[lang="zh-TW"] {
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "PingFang SC",
+    "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "Malgun Gothic",
+    "Noto Sans CJK KR", sans-serif;
+}
+
+/* The landing tree overrides `--font-serif` with its own Instrument Serif +
+   per-locale CJK chain, built on the same structure; see "Landing editorial
+   serif" in ./custom.css and keep the two CJK orderings in sync. */
+
+/* Tianfu's self-hosted workspace palette. */
+:root {
+  --app-shell: #e2eef0;
+  --page-canvas: #edf4f6;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-hover: #e8f1f3;
+  --surface-selected: #d4e8eb;
+  --surface-selected-foreground: #123f4a;
+  --surface-border: #c3d7db;
+  --sidebar: #e2eef0;
+  --sidebar-foreground: #173841;
+  --sidebar-accent: #cce2e5;
+  --sidebar-accent-foreground: #103e48;
+  --sidebar-border: #bfd4d8;
+  --primary: #075b68;
+  --primary-foreground: #ffffff;
+  --brand: #096170;
+  --ring: #268394;
+  --sidebar-ring: var(--ring);
+}
+.dark {
+  --app-shell: #0c1a21;
+  --page-canvas: #10212a;
+  --surface: #162c35;
+  --surface-raised: #1b333d;
+  --surface-hover: #213c46;
+  --surface-selected: #254853;
+  --surface-selected-foreground: #e4f5f5;
+  --surface-border: #304a54;
+  --sidebar: #0c1a21;
+  --sidebar-foreground: #d7e9ec;
+  --sidebar-accent: #1d3a44;
+  --sidebar-accent-foreground: #e2f8f6;
+  --sidebar-border: #2c4650;
+  --primary: #92dfd4;
+  --primary-foreground: #10292d;
+  --brand: #92dfd4;
+  --ring: #73c5bf;
+}
+[data-slot="auth-screen"] {
+  background: radial-gradient(ellipse at 50% 12%, var(--surface-selected), transparent 64%), var(--page-canvas);
+}
+[data-slot="auth-screen"] > [data-slot="card"] {
+  box-shadow: 0 12px 38px -18px color-mix(in srgb, var(--sidebar-foreground) 32%, transparent);
+}

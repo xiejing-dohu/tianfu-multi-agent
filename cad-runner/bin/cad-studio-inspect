@@ -1,0 +1,4 @@
+#!/bin/sh
+MPLBACKEND=Agg
+export MPLBACKEND
+exec /opt/cad-studio/venv/bin/python /opt/cad-studio/upstream/subskills/autocad-automation/scripts/acad_headless.py "$@"

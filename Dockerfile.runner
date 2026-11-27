@@ -1,0 +1,20 @@
+ARG NODE_SOURCE_IMAGE=visiox-codex-direct:sop-local
+FROM ghcr.io/multica-ai/multica-backend@sha256:5e13e9ef8a2ee07e6768ae97a0a285bc5af735c520fe5b1a703fe6ced4b658e9 AS multica
+FROM ${NODE_SOURCE_IMAGE} AS node_source
+FROM python:3.13-slim-bookworm
+COPY --from=node_source /usr/local/bin/node /usr/local/bin/node
+COPY --from=node_source /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/npm
+RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm && ln -s ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
+RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates make g++ ripgrep && rm -rf /var/lib/apt/lists/*
+RUN npm install -g @openai/codex@0.166.0 @deepseek-ai/dsh@0.2.1-rc.2 pnpm@10.32.1
+COPY --from=multica /app/multica /usr/local/bin/multica
+COPY bridge-source/dsh-multica-runtime-571d7c036d15f58ee88c89fd80afb0a6c7f0023c /opt/dsh-multica-runtime
+RUN cd /opt/dsh-multica-runtime && pnpm install --frozen-lockfile && pnpm check && npm pack --pack-destination /opt
+RUN groupadd -g 1000 node && useradd -m -u 1000 -g node node
+RUN mkdir -p /home/node/.multica /home/node/.codex /home/node/.dsh /workspaces && chown -R node:node /home/node /workspaces
+COPY runner-entrypoint.sh /usr/local/bin/runner-entrypoint
+RUN chmod 755 /usr/local/bin/runner-entrypoint
+ENV HOME=/home/node CODEX_HOME=/home/node/.codex DSH_HOME=/home/node/.dsh
+USER node
+WORKDIR /home/node
+ENTRYPOINT ["/usr/local/bin/runner-entrypoint"]

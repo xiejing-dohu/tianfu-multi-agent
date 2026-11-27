@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+version=0.2.0-private.1-tianfu.2
+probe_version() {
+  dsh --profile multica --probe | node -pe 'JSON.parse(require("node:fs").readFileSync(0, "utf8")).plugin_version'
+}
+multica config set server_url http://backend:8080
+multica config set app_url http://localhost:3300
+if [ "$(probe_version 2>/dev/null)" != "$version" ]; then
+  dsh plugin --profile multica add "/opt/multica-ai-dsh-runtime-$version.tgz"
+  actual=$(probe_version)
+  if [ "$actual" != "$version" ]; then
+    echo "runner: DSH profile did not load bridge $version" >&2
+    exit 1
+  fi
+fi
+if [ "${1:-}" = "daemon" ]; then
+  exec multica daemon start --foreground --no-auto-update --no-auto-reload --device-name multica-local-docker --workspaces-root /workspaces --max-concurrent-tasks 2
+fi
+exec "$@"

@@ -1,0 +1,36 @@
+diff --git a/package.json b/package.json
+--- a/package.json
++++ b/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "@multica-ai/dsh-runtime",
+-  "version": "0.2.0-private.1",
++  "version": "0.2.0-private.1-tianfu.2",
+   "private": true,
+   "description": "Private DeepSeek Harness runtime bridge for Multica",
+   "repository": {
+diff --git a/src/index.ts b/src/index.ts
+--- a/src/index.ts
++++ b/src/index.ts
+@@ -32,11 +32,12 @@
+ } from './protocol.js'
+ import { installMulticaTerminalEnvironment } from './environment.js'
+ import { settleCancelled as settleCancelledAgent, waitForQuiescence, type SubagentLifecycle } from './lifecycle.js'
++import { mountMcp } from './mcp-startup.js'
+ 
+ export const name = 'multica-dsh-runtime'
+ export const inject = ['cmdlineArgs', 'agents', 'agentDefaultModel', 'sessions', 'llm']
+ 
+-const PLUGIN_VERSION = '0.2.0-private.1'
++const PLUGIN_VERSION = '0.2.0-private.1-tianfu.2'
+ 
+ interface ActiveRun {
+   command: ExecuteCommand
+@@ -343,7 +344,7 @@
+     })
+     for (const server of active.command.mcp_servers) {
+-      await agentCtx.plugin(McpClient, mcpConfig(server, active.command.cwd))
++      await mountMcp(agentCtx, mcpConfig(server, active.command.cwd), writeDiagnostic)
+     }
+   }
+   const options = { provider: selection.provider, model: selection.model }

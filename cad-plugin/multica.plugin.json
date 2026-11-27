@@ -1,0 +1,47 @@
+{
+  "manifest_version": 1,
+  "key": "com.tianfu.cad-studio",
+  "name": "CAD Studio",
+  "description": "在天覆科技任务中编制绘图委托、查看 CAD 交付物并记录版本校核。",
+  "version": "1.0.1",
+  "author": {
+    "name": "天覆科技"
+  },
+  "scopes": [
+    "issues:read",
+    "comments:read",
+    "comments:write",
+    "storage:workspace"
+  ],
+  "contributes": {
+    "surfaces": [
+      {
+        "key": "cad-workbench",
+        "type": "issue_panel",
+        "name": "CAD Studio",
+        "entry": "ui/panel.js",
+        "platforms": [
+          "web",
+          "desktop"
+        ]
+      },
+      {
+        "key": "cad-studio",
+        "type": "modal",
+        "name": "CAD Studio 绘图工作台",
+        "entry": "ui/modal.js",
+        "platforms": [
+          "web",
+          "desktop"
+        ]
+      }
+    ],
+    "resources": [
+      {
+        "type": "skill",
+        "key": "cad-studio",
+        "entry": "skills/cad-studio/SKILL.md"
+      }
+    ]
+  }
+}

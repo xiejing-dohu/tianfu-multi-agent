@@ -1,0 +1,235 @@
+[
+  {
+    "id": "draft_2d",
+    "name": "二维绘图",
+    "description": "按尺寸绘制平面轮廓、孔位和槽口。",
+    "inputs": [
+      "图纸用途",
+      "轮廓与关键尺寸",
+      "孔位与基准",
+      "公差及技术要求"
+    ],
+    "formats": [
+      "DXF",
+      "PNG",
+      "JSON"
+    ]
+  },
+  {
+    "id": "inspect_cad",
+    "name": "现有图纸审查",
+    "description": "检查已有图纸的尺寸和图层，找出偏差。",
+    "inputs": [
+      "源文件",
+      "待核对的尺寸或图层",
+      "审核依据"
+    ],
+    "formats": [
+      "PNG",
+      "JSON"
+    ]
+  },
+  {
+    "id": "mounting_bracket",
+    "name": "安装板与支架",
+    "description": "按板厚、孔位和材料设计三维安装件。",
+    "inputs": [
+      "外形尺寸",
+      "板厚",
+      "孔规格",
+      "孔定位",
+      "材料"
+    ],
+    "formats": [
+      "SLDPRT",
+      "STEP",
+      "PNG",
+      "JSON"
+    ]
+  },
+  {
+    "id": "enclosure",
+    "name": "设备外壳",
+    "description": "按壁厚、接口和装配间隙设计壳体。",
+    "inputs": [
+      "包络尺寸",
+      "壁厚",
+      "接口开孔",
+      "装配间隙",
+      "制造工艺"
+    ],
+    "formats": [
+      "SLDPRT",
+      "STEP",
+      "STL",
+      "PNG",
+      "JSON"
+    ]
+  },
+  {
+    "id": "holes_slots_threads",
+    "name": "孔槽螺纹",
+    "description": "在零件上添加或修改孔、槽和螺纹。",
+    "inputs": [
+      "孔槽规格",
+      "数量",
+      "基准",
+      "中心距",
+      "深度"
+    ],
+    "formats": [
+      "SLDPRT",
+      "JSON"
+    ]
+  },
+  {
+    "id": "modify_existing_part",
+    "name": "修改已有零件",
+    "description": "在原零件上局部改型，并对比修改前后。",
+    "inputs": [
+      "源文件",
+      "修改范围",
+      "保留特征",
+      "输出版本"
+    ],
+    "formats": [
+      "SLDPRT",
+      "PNG",
+      "JSON"
+    ]
+  },
+  {
+    "id": "parallel_gripper_assembly",
+    "name": "双指平行夹爪结构装配",
+    "description": "组装平行夹爪，确定两指的位置和配合。",
+    "inputs": [
+      "组件规格",
+      "配合关系",
+      "目标自由度",
+      "空间位置",
+      "BOM"
+    ],
+    "formats": [
+      "SLDPRT",
+      "SLDASM",
+      "STEP",
+      "CSV",
+      "PNG",
+      "JSON"
+    ]
+  },
+  {
+    "id": "assembly_mates",
+    "name": "装配与配合",
+    "description": "组装多个零件，指定哪些固定、哪些可以动。",
+    "inputs": [
+      "零件清单",
+      "装配基准",
+      "配合关系",
+      "允许自由度"
+    ],
+    "formats": [
+      "SLDASM",
+      "PNG",
+      "JSON"
+    ]
+  },
+  {
+    "id": "batch_export",
+    "name": "批量导出",
+    "description": "按统一的命名和格式导出一批文件。",
+    "inputs": [
+      "输入清单",
+      "输出格式",
+      "版本命名",
+      "覆盖策略"
+    ],
+    "formats": [
+      "JSON"
+    ]
+  },
+  {
+    "id": "configuration_family",
+    "name": "配置族",
+    "description": "用一组尺寸参数生成同一零件的多个规格。",
+    "inputs": [
+      "参数表",
+      "配置命名",
+      "尺寸约束",
+      "输出规则"
+    ],
+    "formats": [
+      "JSON"
+    ]
+  },
+  {
+    "id": "properties_bom",
+    "name": "属性与 BOM",
+    "description": "汇总零件编号、材料和数量，生成物料清单。",
+    "inputs": [
+      "属性模板",
+      "零件编号",
+      "材料",
+      "数量规则"
+    ],
+    "formats": [
+      "CSV",
+      "JSON"
+    ]
+  },
+  {
+    "id": "engineering_drawing",
+    "name": "工程图",
+    "description": "从模型制作带视图、尺寸和公差的工程图。",
+    "inputs": [
+      "图幅",
+      "比例",
+      "视图",
+      "尺寸链",
+      "公差",
+      "技术要求"
+    ],
+    "formats": [
+      "SLDDRW",
+      "PDF",
+      "PNG",
+      "JSON"
+    ]
+  },
+  {
+    "id": "autocad_cleanup_delivery",
+    "name": "AutoCAD 图纸整理与交付",
+    "description": "统一现有图纸的图层、字体和标注，再导出。",
+    "inputs": [
+      "源图",
+      "图层规则",
+      "文字字体",
+      "标注样式",
+      "输出格式"
+    ],
+    "formats": [
+      "DWG",
+      "DXF",
+      "PDF",
+      "PNG",
+      "JSON"
+    ]
+  },
+  {
+    "id": "parallel_gripper_retention_travel",
+    "name": "双指夹爪保持、公差及全行程",
+    "description": "检查夹爪从全开到闭合的限位和公差影响。",
+    "inputs": [
+      "保持与限位规格",
+      "公差来源",
+      "九组合工况"
+    ],
+    "formats": [
+      "SLDPRT",
+      "SLDASM",
+      "STEP",
+      "CSV",
+      "JSON"
+    ]
+  }
+]

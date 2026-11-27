@@ -1,0 +1,6 @@
+services:
+  mailpit:
+    image: axllent/mailpit:v1.29
+    ports:
+      - "127.0.0.1:3325:8025"
+    restart: unless-stopped
